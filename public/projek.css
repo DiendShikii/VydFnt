@@ -1,0 +1,156 @@
+* {
+  box-sizing:border-box;
+  margin:0
+}
+
+body {
+  background:#dfe7ff;
+  color:#141414;
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;
+  padding-bottom:4rem
+}
+
+header {
+  border-bottom:4px solid #141414;
+  background:var(--kepala);
+  color:var(--teks)
+}
+
+.isi {
+  max-width:72rem;
+  margin:auto;
+  padding:1.5rem 1.25rem
+}
+
+h1 {
+  font-size:clamp(3rem,11vw,6.5rem);
+  line-height:.95;
+  margin:2rem 0 .75rem
+}
+
+a {
+  color:inherit;
+  text-decoration:none
+}
+
+.tombol,
+input,
+.kartu {
+  border:3px solid #141414;
+  border-radius:14px;
+  box-shadow:6px 6px 0 #141414
+}
+
+.tombol {
+  display:inline-block;
+  background:#fff;
+  color:#141414;
+  padding:.6rem 1rem;
+  font-weight:800
+}
+
+label {
+  display:block;
+  font-weight:800;
+  margin:1.5rem 0 .5rem
+}
+
+input {
+  width:100%;
+  max-width:32rem;
+  padding:1rem;
+  font:inherit;
+  font-size:1.15rem
+}
+
+:focus-visible {
+  outline:4px solid #3d5afe;
+  outline-offset:3px
+}
+
+#jumlah {
+  margin-bottom:1.25rem;
+  font-weight:800
+}
+
+#daftar {
+  display:grid;
+  gap:1.75rem;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))
+}
+
+.kartu {
+  display:block;
+  background:#fff;
+  overflow:hidden;
+  transition:translate .15s,box-shadow .15s
+}
+
+a.kartu:hover {
+  translate:-4px -4px;
+  box-shadow:10px 10px 0 #141414
+}
+
+.kartu svg {
+  display:block;
+  width:100%;
+  background:var(--warna);
+  border-bottom:3px solid #141414
+}
+
+.kartu div {
+  padding:1rem
+}
+
+.kartu h2 {
+  font-size:1.5rem
+}
+
+.kartu span {
+  display:inline-block;
+  margin-top:.75rem;
+  font-weight:800;
+  border-bottom:3px solid var(--warna)
+}
+
+#kosong {
+  font-size:1.25rem
+}
+
+/* Skeleton loading: memakai bentuk elemen aslinya */
+.memuat {
+  pointer-events:none
+}
+
+.memuat :is(.tombol,h1,header p,label,input,#jumlah,.kartu h2,.kartu p,.kartu span) {
+  background:#b9c4e8;
+  color:transparent;
+  border-color:transparent;
+  box-shadow:none;
+  border-radius:10px;
+  animation:kedip 1s ease-in-out infinite alternate
+}
+
+.memuat :is(h1,header p,label,#jumlah,.kartu h2) {
+  width:fit-content;
+  max-width:100%
+}
+
+.memuat input::placeholder {
+  color:transparent
+}
+
+.memuat .kartu svg {
+  background:#b9c4e8;
+  animation:kedip 1s ease-in-out infinite alternate
+}
+
+.memuat .kartu svg * {
+  visibility:hidden
+}
+
+@keyframes kedip {
+  to {
+    opacity:.4
+  }
+}

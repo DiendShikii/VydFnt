@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permainan | VydFnt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/projek.css">
+</head>
+
+<body style="--kepala:#3d5afe;--teks:#fff">
+  <header>
+    <div class="isi">
+      <a class="tombol" href="/">Kembali</a>
+      <h1>Permainan</h1>
+      <p>game sederhana</p>
+      <label for="cari">Cari permainan</label>
+      <input id="cari" type="search" placeholder="Contoh: catur">
+    </div>
+  </header>
+
+  <main class="isi">
+    <p id="jumlah" aria-live="polite"></p>
+    <div id="daftar"></div>
+    <p id="kosong" hidden>Tidak ada yang cocok. Coba kata lain.</p>
+  </main>
+
+  <script>
+    const DATA = [
+      [
+        'Catur',
+        'Adu strategi di 64 petak.',
+        (t, g, k) =>
+          [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+            .map(i => k(44+i%4*18, 14+(i>>2)*18, 18, 18, (i+(i>>2))%2 ? '#141414' : '#fff'))
+            .join('') +
+          t(134, 66, '♞', 44),
+        '/project/Catur/catur.html'
+      ],
+      [
+        'Tic Tac Toe',
+        'Tiga sejajar menang.',
+        (t, g, k) =>
+          g('M68 15V85M94 15V85M42 38H120M42 62H120') +
+          t(55, 34, 'X', 22) +
+          t(81, 58, 'O', 22) +
+          t(107, 82, 'X', 22),
+        '/project/Tic Tac Toe/ttt.html'
+      ],
+      [
+        'Sudoku',
+        'Isi angka 1 sampai 9.',
+        (t, g, k) =>
+          k(44, 14, 72, 72) +
+          g('M68 14V86M92 14V86M44 38H116M44 62H116') +
+          t(56, 33, '5', 20) +
+          t(80, 57, '9', 20) +
+          t(104, 81, '2', 20),
+        '/project/Sudoku/sudoku.html'
+      ],
+      [
+        'Ular Klasik',
+        'Makan, memanjang, jangan menabrak.',
+        (t, g, k) =>
+          g('M25 75H70V45H45V22H100V60') +
+          k(94, 56, 14, 14, '#141414') +
+          k(123, 55, 14, 14, '#ff7aa8'),
+        '/project/Ular Klasik/uk.html'
+      ],
+      [
+        'Water Sort',
+        'Satukan warna air di tiap botol.',
+        (t, g, k) =>
+          ['#ff7aa8','#8fb8ff','#ffd23f']
+            .map((c, i) => k(38+i*32, 40, 20, 45, c) + g(`M${38+i*32} 40V15h20v25`))
+            .join(''),
+        '/project/Water Sort/wsort.html'
+      ],
+      [
+        'Ular Tangga',
+        'Naik tangga, hindari ular.',
+        (t, g, k) =>
+          g('M35 90L65 10M60 90L90 10M41 74H66M48 56H73M55 38H80M62 20H87') +
+          g('M120 15C85 35 155 55 110 85') +
+          k(114, 8, 14, 14, '#b8f24a'),
+        ''
+      ],
+    ]
+  </script>
+  <script src="/projek.js"></script>
+</body>
+</html>

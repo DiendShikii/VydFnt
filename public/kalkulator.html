@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/projek.css">
+</head>
+
+<body style="--kepala:#ffd23f;--teks:#141414">
+  <header>
+    <div class="isi">
+      <a class="tombol" href="/">Kembali</a>
+      <h1>Kalkulator</h1>
+      <p>Alat hitung sederhana</p>
+      <label for="cari">Cari kalkulator</label>
+      <input id="cari" type="search" placeholder="Contoh: integral">
+    </div>
+  </header>
+
+  <main class="isi">
+    <p id="jumlah" aria-live="polite"></p>
+    <div id="daftar"></div>
+    <p id="kosong" hidden>Tidak ada yang cocok. Coba kata lain.</p>
+  </main>
+
+  <script>
+    const DATA = [
+      [
+        'Kalkulator',
+        'Hitungan dasar sehari-hari.',
+        (t, g, k) =>
+          k(45, 10, 70, 80) +
+          k(53, 18, 54, 18, '#b8f24a') +
+          t(80, 68, '+ −', 28) +
+          t(80, 86, '× ÷', 20),
+        '/project/biasa/biasa.html'
+        
+      ],
+      [
+        'Bangun Datar',
+        'Luas dan keliling.',
+        (t, g, k) =>
+          g('M20 80L50 22L80 80Z', '#fff') +
+          k(92, 32, 48, 48),
+        '/project/Bangun Datar/datar.html'
+      ],
+      [
+        'Bangun Ruang',
+        'Volume dan luas permukaan.',
+        (t, g, k) =>
+          g('M45 35H95V85H45ZM45 35L65 15H115L95 35M115 15V65L95 85', '#fff'),
+        '/project/Bangun Ruang/ruang.html'
+      ],
+      [
+        'Barisan &amp; Deret',
+        'Aritmetika dan geometri.',
+        (t, g, k) =>
+          k(25, 65, 22, 20) +
+          k(55, 50, 22, 35) +
+          k(85, 35, 22, 50) +
+          k(115, 15, 22, 70),
+        '/project/Barisan Deret/barisanderet.html'
+      ],
+      [
+        'Turunan',
+        'Laju perubahan fungsi.',
+        (t, g, k) =>
+          g('M25 85Q80 -30 135 85') +
+          g('M40 28H120') +
+          t(140, 30, "f′", 26),
+        '/project/Turunan/turunan.html'
+      ],
+      [
+        'Integral',
+        'Luas di bawah kurva.',
+        (t, g, k) =>
+          g('M30 85V55Q65 10 130 40V85Z', '#fff') +
+          t(80, 75, '∫', 50),
+        '/project/Integral/integral.html'
+      ],
+      [
+        'Limit',
+        'Nilai yang didekati fungsi.',
+        (t, g, k) =>
+          t(80, 52, 'lim', 38) +
+          t(80, 80, 'x → a', 20),
+        '/project/Limit/limit.html'
+      ],
+      [
+        'Nilai Trigonometri',
+        'Sin, cos, dan tan.',
+        (t, g, k) =>
+          g('M15 50Q35 0 55 50T95 50T135 50') +
+          t(80, 92, 'sin θ', 20),
+        '/project/Trigonometri/sincostan.html'
+      ],
+      [
+        'Eksponen',
+        'Bilangan berpangkat.',
+        (t, g, k) =>
+          t(70, 75, '2', 60) +
+          t(102, 45, 'n', 34),
+        ''
+      ],
+      [
+        'Logaritma',
+        'Kebalikan dari pangkat.',
+        (t, g, k) =>
+          t(72, 62, 'log', 42) +
+          t(118, 75, 'a', 24),
+        ''
+      ],
+      [
+        'Akar',
+        'Akar kuadrat dan pangkat n.',
+        (t, g, k) =>
+          g('M30 55L45 52L60 82L78 18H135') +
+          t(106, 70, 'x', 40),
+        ''
+      ],
+      [
+        'Polinomial',
+        'Suku banyak dan akar-akarnya.',
+        (t, g, k) =>
+          g('M20 80C55 -40 95 130 140 15') +
+          t(122, 85, 'x³', 22),
+        ''
+      ],
+    ]
+  </script>
+  <script src="/projek.js"></script>
+</body>
+</html>
